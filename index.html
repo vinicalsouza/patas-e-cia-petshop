@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Patas &amp; Cia Pet Shop — site de demonstração de pet shop e clínica veterinária fictícia em São Roque-SP.">
+<title>Patas &amp; Cia Pet Shop — São Roque-SP | Site de Demonstração</title>
+<style>
+:root{
+  --bg:#fffaf3; --surface:#ffffff; --surface2:#fff1de; --text:#2b2118; --muted:#6b5d4f;
+  --accent:#e67e22; --accent2:#2e8b57; --border:#ecd9c3; --header:#ffffff;
+  --shadow:0 4px 18px rgba(0,0,0,.08); --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171310; --surface:#221c17; --surface2:#2c241c; --text:#f5ece2; --muted:#c9b8a6;
+    --accent:#f39c4a; --accent2:#5ec98a; --border:#3d3227; --header:#1e1915;
+    --shadow:0 4px 18px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:min(1120px,92%);margin:0 auto}
+.demo-badge{position:fixed;bottom:14px;right:14px;z-index:60;background:var(--accent);color:#fff;font-weight:700;font-size:.82rem;padding:.55rem .9rem;border-radius:999px;box-shadow:var(--shadow)}
+.topbar{background:var(--accent2);color:#fff;text-align:center;font-size:.85rem;padding:.4rem 1rem}
+header.site-header{position:sticky;top:0;z-index:50;background:var(--header);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{font-size:1.35rem;font-weight:800;color:var(--text)}
+.logo span{color:var(--accent)}
+nav.main-nav ul{display:flex;gap:1.2rem;list-style:none}
+nav.main-nav a{color:var(--text);font-weight:600}
+.menu-btn{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.5rem .8rem;font-size:1.1rem;cursor:pointer;color:var(--text)}
+.hero{padding:3rem 0 2rem}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.hero h1{font-size:2.4rem;line-height:1.15;margin-bottom:1rem}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--muted);margin-bottom:1.4rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:.8rem 1.4rem;border-radius:999px;font-weight:700;border:none;cursor:pointer;font-size:1rem}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn.secondary{background:var(--accent2)}
+.hero img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+section{padding:2.8rem 0}
+section h2{font-size:1.9rem;margin-bottom:.5rem}
+.section-sub{color:var(--muted);margin-bottom:1.6rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.1rem}
+.card-body h3{margin-bottom:.4rem}
+.card-body p{color:var(--muted);font-size:.95rem}
+.price{font-weight:800;color:var(--accent2);margin-top:.6rem}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.filter-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:.5rem 1rem;border-radius:999px;cursor:pointer;font-weight:600}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search-row{margin-bottom:1.4rem}
+.search-row label{font-weight:700;display:block;margin-bottom:.3rem}
+.search-row input,form.sim-form input,form.sim-form select{width:100%;padding:.7rem .9rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:1rem}
+.sim-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+.sim-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+form.sim-form{display:grid;gap:1rem}
+form.sim-form label{font-weight:700;display:block;margin-bottom:.3rem}
+.result-box{background:var(--surface2);border:1px dashed var(--accent);border-radius:var(--radius);padding:1.4rem;min-height:180px}
+.result-box h3{margin-bottom:.6rem}
+.hidden{display:none}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.testimonial{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+.stars{color:#f1a81c;font-size:1.1rem;letter-spacing:.1rem;margin-bottom:.5rem}
+.testimonial p{color:var(--muted)}
+.testimonial footer{margin-top:.8rem;font-weight:700}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.contact-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem}
+.contact-box h3{margin-bottom:.8rem}
+.contact-box ul{list-style:none}
+.contact-box li{margin-bottom:.5rem;color:var(--muted)}
+footer.site-footer{background:var(--surface2);border-top:1px solid var(--border);padding:2rem 0;margin-top:1rem}
+footer.site-footer p{color:var(--muted);font-size:.92rem;margin-bottom:.5rem;text-align:center}
+@media (max-width:760px){
+  .hero-grid,.sim-wrap,.contact-grid{grid-template-columns:1fr}
+  .hero h1{font-size:1.9rem}
+  .menu-btn{display:block}
+  nav.main-nav{display:none;width:100%}
+  nav.main-nav.open{display:block}
+  nav.main-nav ul{flex-direction:column;padding:1rem 0}
+  .header-inner{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<div class="topbar">Site de demonstração • Portfólio — negócio fictício, sem atendimento real</div>
+<div class="demo-badge">Site de demonstração • Portfólio</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#inicio">Patas <span>&amp; Cia</span> Pet Shop</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#simulador">Agendamento</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <h1 id="hero-title">Cuidado completo para o seu pet em <em>São Roque</em></h1>
+        <p>Banho, tosa, clínica veterinária e produtos selecionados em um só lugar. A Patas &amp; Cia é um pet shop fictício criado para demonstração de portfólio.</p>
+        <p><a class="btn" href="#simulador">Simular agendamento</a> <a class="btn secondary" href="#catalogo">Ver serviços e produtos</a></p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Família sorrindo ao lado de um cachorro e um gato em ambiente acolhedor">
+    </div>
+  </section>
+
+  <section id="servicos" aria-labelledby="servicos-title">
+    <div class="container">
+      <h2 id="servicos-title">Nossos serviços</h2>
+      <p class="section-sub">Atendimento fictício de demonstração para cães e gatos de todos os portes.</p>
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Cachorro recebendo cuidados durante o banho em pet shop">
+          <div class="card-body">
+            <h3>Banho e tosa</h3>
+            <p>Banho com produtos hipoalergênicos, hidratação, tosa higiênica e tosa na tesoura.</p>
+            <p class="price">A partir de R$ 50</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Veterinária examinando um cachorro com estetoscópio">
+          <div class="card-body">
+            <h3>Clínica veterinária</h3>
+            <p>Consultas, vacinas, exames básicos e acompanhamento preventivo para cães e gatos.</p>
+            <p class="price">Consulta a partir de R$ 90</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Dois cachorros correndo juntos ao ar livre durante passeio">
+          <div class="card-body">
+            <h3>Passeio e recreação</h3>
+            <p>Passeios supervisionados e recreação para o seu pet gastar energia com segurança.</p>
+            <p class="price">A partir de R$ 35</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogo" aria-labelledby="catalogo-title">
+    <div class="container">
+      <h2 id="catalogo-title">Serviços e produtos</h2>
+      <p class="section-sub">Use os filtros por categoria ou busque pelo nome para encontrar o que procura.</p>
+
+      <div class="search-row">
+        <label for="busca">Buscar no catálogo</label>
+        <input type="search" id="busca" placeholder="Ex.: banho, vacina, ração, brinquedo...">
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar por categoria">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+        <button type="button" class="filter-btn" data-filter="banho">Banho e tosa</button>
+        <button type="button" class="filter-btn" data-filter="veterinario">Veterinário</button>
+        <button type="button" class="filter-btn" data-filter="produtos">Produtos</button>
+      </div>
+
+      <div class="cards" id="catalogoGrid">
+        <article class="card catalog-item" data-category="banho" data-name="banho completo tosa banho">
+          <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Filhote de cachorro sorrindo para a câmera">
+          <div class="card-body"><h3>Banho completo</h3><p>Banho, secagem, limpeza de ouvidos e corte de unhas.</p><p class="price">R$ 50 – R$ 90</p></div>
+        </article>
+        <article class="card catalog-item" data-category="veterinario" data-name="consulta veterinaria vacina exame">
+          <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pessoa acariciando um cachorro e um gato juntos">
+          <div class="card-body"><h3>Consulta veterinária</h3><p>Avaliação completa, vacinas e orientações de prevenção.</p><p class="price">R$ 90</p></div>
+        </article>
+        <article class="card catalog-item" data-category="produtos" data-name="racao produtos alimentacao gato">
+          <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Gato olhando atentamente para a câmera">
+          <div class="card-body"><h3>Ração premium para gatos</h3><p>Nutrição balanceada para gatos adultos e filhotes.</p><p class="price">R$ 79,90</p></div>
+        </article>
+        <article class="card catalog-item" data-category="produtos" data-name="brinquedo produtos hamster pet pequeno">
+          <img src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hamster segurando alimento com as patinhas">
+          <div class="card-body"><h3>Kit para pequenos pets</h3><p>Brinquedos e acessórios para hamsters e outros pequenos pets.</p><p class="price">R$ 39,90</p></div>
+        </article>
+        <article class="card catalog-item" data-category="banho" data-name="tosa higienica banho">
+          <div class="card-body"><h3>Tosa higiênica</h3><p>Tosa rápida e confortável, ideal para manutenção entre banhos.</p><p class="price">R$ 35 – R$ 60</p></div>
+        </article>
+        <article class="card catalog-item" data-category="veterinario" data-name="vacina vacinacao veterinario">
+          <div class="card-body"><h3>Vacinação</h3><p>Calendário vacinal atualizado para cães e gatos, com carteirinha.</p><p class="price">A partir de R$ 70</p></div>
+        </article>
+      </div>
+      <p id="semResultado" class="hidden">Nenhum item encontrado para essa busca ou filtro.</p>
+    </div>
+  </section>
+
+  <section id="simulador" aria-labelledby="simulador-title">
+    <div class="container">
+      <h2 id="simulador-title">Preços e simulador de agendamento</h2>
+      <p class="section-sub">Escolha o serviço e o porte do pet para ver o preço estimado. É só uma simulação — nenhum dado é enviado.</p>
+      <div class="sim-wrap">
+        <div class="sim-box">
+          <h3>Monte sua simulação</h3>
+          <form class="sim-form" id="simForm">
+            <div>
+              <label for="nomePet">Nome do pet</label>
+              <input type="text" id="nomePet" placeholder="Ex.: Thor" required>
+            </div>
+            <div>
+              <label for="servico">Serviço</label>
+              <select id="servico" required>
+                <option value="" selected>Selecione um serviço</option>
+                <option value="banho">Banho completo</option>
+                <option value="tosa">Banho + tosa</option>
+                <option value="consulta">Consulta veterinária</option>
+                <option value="vacina">Vacinação</option>
+                <option value="passeio">Passeio e recreação</option>
+              </select>
+            </div>
+            <div>
+              <label for="porte">Porte do pet</label>
+              <select id="porte" required>
+                <option value="" selected>Selecione o porte</option>
+                <option value="pequeno">Pequeno (até 10 kg)</option>
+                <option value="medio">Médio (10 a 25 kg)</option>
+                <option value="grande">Grande (acima de 25 kg)</option>
+              </select>
+            </div>
+            <div>
+              <label for="dataSim">Data pretendida</label>
+              <input type="date" id="dataSim">
+            </div>
+            <button class="btn" type="submit">Calcular preço estimado</button>
+          </form>
+        </div>
+        <div class="result-box" id="resultado" aria-live="polite">
+          <h3>Resumo da simulação</h3>
+          <p>Preencha o formulário ao lado e clique em calcular para ver o preço estimado e o resumo do agendamento fictício.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="depoimentos" aria-labelledby="depoimentos-title">
+    <div class="container">
+      <h2 id="depoimentos-title">Depoimentos</h2>
+      <p class="section-sub">Depoimentos fictícios, apenas para demonstração do layout.</p>
+      <div class="testimonials">
+        <article class="testimonial">
+          <h3>Atendimento nota dez</h3>
+          <div class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div>
+          <p>“O Thor volta do banho cheiroso e feliz. A equipe manda foto durante o atendimento e isso passa muita confiança.”</p>
+          <footer>Marina S. — tutora do Thor</footer>
+        </article>
+        <article class="testimonial">
+          <h3>Veterinária de confiança</h3>
+          <div class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div>
+          <p>“Levo minha gata para consultas e vacinas e sempre somos atendidos com calma e explicações claras.”</p>
+          <footer>Carlos M. — tutor da Luna</footer>
+        </article>
+        <article class="testimonial">
+          <h3>Preço justo e pontualidade</h3>
+          <div class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div>
+          <p>“Agendamento fácil, preço combinado antes e meu cachorro adora o passeio da recreação.”</p>
+          <footer>Fernanda R. — tutora do Max</footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" aria-labelledby="contato-title">
+    <div class="container">
+      <h2 id="contato-title">Contato e horários</h2>
+      <p class="section-sub">Endereço e contatos fictícios, apenas para demonstração.</p>
+      <div class="contact-grid">
+        <div class="contact-box">
+          <h3>Fale com a Patas &amp; Cia</h3>
+          <ul>
+            <li><strong>Endereço:</strong> Rua das Flores, 123 — Centro, São Roque-SP (fictício)</li>
+            <li><strong>Telefone / WhatsApp:</strong> (11) 90000-0000</li>
+            <li><strong>E-mail:</strong> contato@patasecia.example.com</li>
+          </ul>
+          <p><a class="btn" href="https://wa.me/5511900000000" target="_blank" rel="noopener">Chamar no WhatsApp (fictício)</a></p>
+        </div>
+        <div class="contact-box">
+          <h3>Horários de funcionamento</h3>
+          <ul>
+            <li>Segunda a sexta: 8h às 18h</li>
+            <li>Sábado: 8h às 14h</li>
+            <li>Domingo: fechado</li>
+            <li>Emergências veterinárias: sob consulta (demonstração)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Patas &amp; Cia Pet Shop</strong> — negócio fictício criado para demonstração.</p>
+    <p>Site de demonstração criado por Vinícius Almendanha de Souza — Desenvolvedor Web (HTML, JavaScript e Web Design)</p>
+    <p>Imagens: Unsplash. Nenhum atendimento, produto ou preço deste site é real.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var menuBtn=document.getElementById('menuBtn');
+  var nav=document.getElementById('mainNav');
+  menuBtn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){ nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+  });
+
+  var filterBtns=document.querySelectorAll('.filter-btn');
+  var items=document.querySelectorAll('.catalog-item');
+  var busca=document.getElementById('busca');
+  var semResultado=document.getElementById('semResultado');
+  var filtroAtual='todos';
+
+  function aplicarFiltro(){
+    var termo=(busca.value||'').toLowerCase().trim();
+    var visiveis=0;
+    items.forEach(function(item){
+      var cat=item.getAttribute('data-category');
+      var nome=(item.getAttribute('data-name')||'')+' '+item.textContent.toLowerCase();
+      var okCat=(filtroAtual==='todos'||cat===filtroAtual);
+      var okBusca=(!termo||nome.indexOf(termo)!==-1);
+      var show=okCat&&okBusca;
+      item.style.display=show?'':'none';
+      if(show) visiveis++;
+    });
+    semResultado.classList.toggle('hidden', visiveis!==0);
+  }
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      filterBtns.forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      filtroAtual=btn.getAttribute('data-filter');
+      aplicarFiltro();
+    });
+  });
+  busca.addEventListener('input', aplicarFiltro);
+
+  var precos={
+    banho:{label:'Banho completo',pequeno:50,medio:70,grande:90},
+    tosa:{label:'Banho + tosa',pequeno:80,medio:110,grande:140},
+    consulta:{label:'Consulta veterinária',pequeno:90,medio:90,grande:90},
+    vacina:{label:'Vacinação',pequeno:70,medio:70,grande:80},
+    passeio:{label:'Passeio e recreação',pequeno:35,medio:45,grande:55}
+  };
+  var porteLabel={pequeno:'Pequeno (até 10 kg)',medio:'Médio (10 a 25 kg)',grande:'Grande (acima de 25 kg)'};
+  var form=document.getElementById('simForm');
+  var resultado=document.getElementById('resultado');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nome=document.getElementById('nomePet').value.trim()||'seu pet';
+    var serv=document.getElementById('servico').value;
+    var porte=document.getElementById('porte').value;
+    var data=document.getElementById('dataSim').value;
+    var info=precos[serv];
+    var preco=info[porte];
+    var dataTxt=data ? new Date(data+'T12:00:00').toLocaleDateString('pt-BR') : 'a combinar';
+    resultado.innerHTML='<h3>Resumo da simulação</h3>'+
+      '<p><strong>Pet:</strong> '+escapeHtml(nome)+'</p>'+
+      '<p><strong>Serviço:</strong> '+info.label+'</p>'+
+      '<p><strong>Porte:</strong> '+porteLabel[porte]+'</p>'+
+      '<p><strong>Data pretendida:</strong> '+dataTxt+'</p>'+
+      '<p><strong>Preço estimado:</strong> R$ '+preco.toFixed(2).replace('.',',')+'</p>'+
+      '<p>Simulação fictícia de demonstração — nenhum agendamento foi feito e nenhum dado foi enviado.</p>';
+  });
+  function escapeHtml(s){
+    return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+  }
+})();
+</script>
+</body>
+</html>
