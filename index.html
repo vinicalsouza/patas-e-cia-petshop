@@ -9,7 +9,7 @@
 <style>
 :root{
   --bg:#fffaf3; --surface:#ffffff; --surface2:#fff1de; --text:#2b2118; --muted:#6b5d4f;
-  --accent:#e67e22; --accent2:#2e8b57; --border:#ecd9c3; --header:#ffffff;
+  --accent:#a3550e; --accent2:#2c8554; --border:#ecd9c3; --header:#ffffff;
   --shadow:0 4px 18px rgba(0,0,0,.08); --radius:16px;
 }
 @media (prefers-color-scheme: dark){
@@ -87,6 +87,16 @@ footer.site-footer p{color:var(--muted);font-size:.92rem;margin-bottom:.5rem;tex
   nav.main-nav.open{display:block}
   nav.main-nav ul{flex-direction:column;padding:1rem 0}
   .header-inner{flex-wrap:wrap}
+}
+/* Acessibilidade (WCAG 2.1 AA) */
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-color-scheme: dark){
+  /* No tema escuro, accent/accent2 são claros: texto branco falha (2.17/2.06) -> texto escuro (8.5/8.97) */
+  .btn,.btn.secondary,.demo-badge,.filter-btn.active,.topbar{color:#171310}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}
+  html{scroll-behavior:auto !important}
 }
 </style>
 </head>
